@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "dev.jensh.vibrantvaultsdyedepot.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["VaultColorMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

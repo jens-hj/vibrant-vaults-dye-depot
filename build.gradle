@@ -146,3 +146,14 @@ if (providers.gradleProperty('modrinthDryRun').isPresent()) {
         onlyIf { false }
     }
 }
+
+def generated = layout.buildDirectory.dir('generated/vaultResources')
+def generateResources = tasks.register('generateVaultResources', Exec) {
+    def vaultsJar = project.configurations.vaults.singleFile
+    def depotJar = project.configurations.depot.singleFile
+    inputs.files('scripts/generate.py', vaultsJar, depotJar)
+    outputs.dir(generated)
+    commandLine 'python3', 'scripts/generate.py', vaultsJar, depotJar, generated.get().asFile
+}
+sourceSets.main.resources.srcDir(generateResources)
+tasks.withType(Jar).configureEach { from('LICENSE-VIBRANT-VAULTS') }
