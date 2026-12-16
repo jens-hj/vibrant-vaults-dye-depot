@@ -1,6 +1,5 @@
 #!/usr/bin/env python3
 """Run a graphical Minecraft task on an isolated Xvfb display: no window, sound or input on the desktop."""
-import json
 import os
 from pathlib import Path
 import shutil
@@ -36,12 +35,12 @@ with (root / "build" / "xvfb.log").open("w") as log:
             command.append("--no-daemon")
         process = subprocess.Popen(command, env=environment, cwd=root, start_new_session=True)
         try:
-            code = process.wait(timeout=45 * 60)
+            code = process.wait(timeout=5 * 60)
         except subprocess.TimeoutExpired:
             # This isolated process group belongs only to this invocation.
             os.killpg(process.pid, signal.SIGTERM)
             process.wait(timeout=15)
-            raise SystemExit("Headless client exceeded 45 minutes")
+            raise SystemExit("Headless client exceeded 5 minutes")
         if code:
             raise SystemExit(code)
         marker = root / "build/smoke/result.txt"
